@@ -57,6 +57,19 @@ Komento rakentaa `dist`-kansion ja työntää sen `gh-pages`-haaraan. Ota
 GitHubissa **Settings → Pages** ja valitse lähteeksi haara `gh-pages`. Sivusto
 on osoitteessa `https://<käyttäjätunnus>.github.io/zhenyas-cookbook/`.
 
+### Jos `gh-pages`-haara pitää joskus luoda uudelleen
+
+Luo se **tyhjänä** ennen ensimmäistä julkaisua:
+
+```bash
+git push origin $(git commit-tree $(git hash-object -t tree /dev/null) -m "gh-pages")":refs/heads/gh-pages"
+```
+
+Syy: jos haaraa ei ole, `gh-pages` haarauttaa sen `main`ista ja siivoaa vanhat
+tiedostot pois globilla, joka **ei osu pistetiedostoihin**. Silloin haaralle jää
+`.gitignore`, `.claude/` ja `public/.nojekyll`. Tyhjästä haarasta aloitettaessa
+julkaistuun puuhun tulee tasan `dist`in sisältö.
+
 Reititys käyttää `HashRouter`ia, joten osoitteissa on `#`
 (`.../#/r/<id>`). Se on tarkoituksellista: GitHub Pages ei osaa ohjata
 alipolkuja `index.html`:ään, joten tavallisella reitittimellä sivun päivitys
